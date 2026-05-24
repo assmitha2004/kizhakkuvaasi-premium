@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.glow {
+  box-shadow: 0 0 80px rgba(255, 107, 0, 0.35);
+}
+/* PARTICLES */
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  width: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 999px;
+  animation: floatUp linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* STARS */
+
+.stars-container {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 999px;
+  animation: twinkle 3s infinite ease-in-out;
+
+  box-shadow:
+    0 0 8px white,
+    0 0 16px rgba(255,255,255,0.8);
+}
+
+@keyframes twinkle {
+  0%,100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(2);
+  }
+}
+
+/* AURORA */
+
+/* AURORA */
+
+.aurora-bg {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,115,0,0.18), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(168,85,247,0.18), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(34,197,94,0.15), transparent 30%);
+
+  filter: blur(60px);
+
+  animation: auroraMove 12s infinite alternate ease-in-out;
+}
+
+@keyframes auroraMove {
+  from {
+    transform: translateX(-20px) translateY(-20px);
+  }
+
+  to {
+    transform: translateX(20px) translateY(20px);
+  }
+}
+
+/* STARS */
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: white;
+
+  animation: twinkle 3s infinite ease-in-out;
+
+  box-shadow:
+    0 0 10px white,
+    0 0 20px white;
+}
+
+@keyframes twinkle {
+  0%,100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(2);
+  }
+}
+
+/* MUSIC NOTES */
+
+.music-note {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(255,255,255,0.15);
+  font-size: 20px;
+
+  animation: floatMusic linear infinite;
+}
+
+@keyframes floatMusic {
+  from {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* MUSIC WAVES */
+
+.music-wave {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+
+  animation: pulse 8s infinite;
+}
+
+.wave1 {
+  top: -300px;
+  left: -200px;
+}
+
+.wave2 {
+  bottom: -400px;
+  right: -200px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.05;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+}
+
+/* SPOTLIGHT */
+
+.spotlight {
+  position: absolute;
+  width: 400px;
+  height: 700px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+
+  filter: blur(40px);
+
+  transform: rotate(18deg);
+
+  animation: spotlightMove 5s infinite alternate ease-in-out;
+}
+
+@keyframes spotlightMove {
+  from {
+    transform: rotate(18deg) translateY(-20px);
+  }
+
+  to {
+    transform: rotate(24deg) translateY(20px);
+  }
+}
+
+/* IMAGE GLOW */
+
+.artist-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,115,0,0.3),
+    rgba(168,85,247,0.15),
+    transparent
+  );
+
+  filter: blur(80px);
+
+  z-index: -1;
+}
